@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mere Dil Ki Dhadkan - Kamini</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0003, #4a000b, #6b0010, #1a0003);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Falling Rose Petals Background */
+        .petals-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            color: #ff2a4b;
+            font-size: 24px;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Multi-page Container System */
+        .page {
+            display: none;
+            max-width: 650px;
+            width: 90%;
+            background: rgba(15, 0, 3, 0.65);
+            backdrop-filter: blur(25px);
+            padding: 45px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 42, 75, 0.3);
+            box-shadow: 0 0 40px rgba(255, 42, 75, 0.4), inset 0 0 20px rgba(255, 42, 75, 0.1);
+            text-align: center;
+            z-index: 10;
+            animation: romanticFade 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            position: relative;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes romanticFade {
+            from { opacity: 0; transform: scale(0.9) translateY(40px); filter: blur(5px); }
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        /* Typography & Custom Accents */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff3355;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 51, 85, 0.6);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #fcebeb;
+            font-weight: 300;
+        }
+
+        .shayari {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin: 30px 0;
+            line-height: 1.5;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            white-space: pre-line;
+        }
+
+        /* Rose & Bouquet Animations */
+        .rose-garden {
+            font-size: 3.5rem;
+            margin: 15px 0;
+            letter-spacing: 10px;
+            animation: pulseRoses 2s ease-in-out infinite alternate;
+        }
+
+        .giant-bouquet {
+            font-size: 6rem;
+            display: inline-block;
+            animation: swayBouquet 3s ease-in-out infinite alternate;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 15px rgba(255,51,85,0.5));
+        }
+
+        @keyframes pulseRoses {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,51,85,0.4)); }
+            100% { transform: scale(1.08); filter: drop-shadow(0 0 15px rgba(255,51,85,0.8)); }
+        }
+
+        @keyframes swayBouquet {
+            0% { transform: rotate(-8deg) scale(1); }
+            100% { transform: rotate(8deg) scale(1.05); }
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff2a4b, #ff6b8b);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(255, 42, 75, 0.5);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 42, 75, 0.8);
+            background: linear-gradient(45deg, #ff6b8b, #ff2a4b);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 35px;
+            position: relative;
+            height: 70px;
+        }
+
+        #btn-no {
+            background: #2b2b2b;
+            box-shadow: none;
+            position: absolute;
+            transition: all 0.12s ease;
+            border: 1px solid #444;
+        }
+
+        /* Inputs for Date & Time */
+        .picker-container {
+            margin: 35px 0;
+        }
+
+        input[type="date"], input[type="time"] {
+            background: rgba(255, 42, 75, 0.1);
+            border: 2px solid #ff2a4b;
+            color: #fff;
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            border-radius: 15px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 42, 75, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        input[type="date"]:focus, input[type="time"]:focus {
+            box-shadow: 0 0 30px rgba(255, 42, 75, 0.6);
+            background: rgba(255, 42, 75, 0.2);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) sepia(1) saturate(5) hue-rotate(315deg);
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+
+        /* Music Controls */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(15, 0, 3, 0.8);
+            border: 2px solid #ff2a4b;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 42, 75, 0.5);
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Embedded High-Quality Acoustic Guitar Instrumental Stream -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-control" onclick="toggleMusic()">🎸</div>
+
+    <!-- Falling Petals Container -->
+    <div class="petals-bg" id="petals-container"></div>
+
+    <!-- ================= PAGE 1: INTRO ================= -->
+    <div class="page active" id="page1">
+        <div class="rose-garden">🌹🌹🌹</div>
+        <h1>Suno, Kamini...</h1>
+        <div class="shayari">
+            "Chehre par tere sirf mera hi noor hoga,
+            Is dil se door tu kabhi na majboor hoga.
+            Tu haath thaam kar chal toh sahi,
+            Zindagi ka har lamha jannat zaroor hoga."
+        </div>
+        <p>Prince has built a hidden sanctuary in his heart, and today, he wants to open its doors entirely for you. Walk with me...</p>
+        <button class="btn" onclick="nextPage(2)">Humari Duniya Mein Chalo</button>
+    </div>
+
+    <!-- ================= PAGE 2: THE BOUQUETS ================= -->
+    <div class="page" id="page2">
+        <h1>Laakhon Gulaab, Sirf Tumhare Liye</h1>
+        <div class="giant-bouquet">💐🌹💐</div>
+        <div class="shayari">
+            "Phoolon ki rani ho tum, meri deewani ho tum,
+            Mere is khali dil ki, ekmaatra kahani ho tum."
+        </div>
+        <p>Kamini, these roses represent every single heartbeat that whispers your name. A bouquet so fragrant, yet it pales in comparison to the beauty of your smile.</p>
+        <button class="btn" onclick="nextPage(3)">Accept Prince's Love</button>
+    </div>
+
+    <!-- ================= PAGE 3: THE CONFESSION (I LOVE YOU) ================= -->
+    <div class="page" id="page3">
+        <div class="rose-garden">🌹 Real & Eternal Love 🌹</div>
+        <h1 style="font-size: 4.5rem; color: #ff2a4b; letter-spacing: 1px;">I Love You, Kamini!</h1>
+        <div class="shayari" style="color: #ff6b8b;">
+            "Mohabbat hai tumse is qadar,
+            Ki har lamha sirf tumhara hi khayal hai.
+            Tum mili toh mili ye zindagi,
+            Warna is Prince ka kya haal hai!"
+        </div>
+        <p>I love you deeply, madly, and unconditionally. You are the rhythm to my pulse, the peace in my chaos, and the only woman I ever want to hold close. You are my forever, Kamini.</p>
+        <button class="btn" onclick="nextPage(4)">Read My Deepest Wish...</button>
+    </div>
+
+    <!-- ================= PAGE 4: THE ULTIMATE PROPOSAL ================= -->
+    <div class="page" id="page4">
+        <div class="rose-garden">🌹💍🌹</div>
+        <h1>Hamesha Ke Liye?</h1>
+        <div class="shayari">
+            "Zindagi bhar ka saath chahiye tumhara,
+            Kya banogi tum is Prince ka sahara?"
+        </div>
+        <p>Kamini, looking into your eyes, with all these roses witnessing our bond... Will you hold my hand through all of life's seasons? Will you be mine?</p>
+        
+        <div class="btn-group">
+            <button class="btn" id="btn-yes" onclick="nextPage(5)">YES! ❤️</button>
+            <button class="btn" id="btn-no" onmouseover="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 5: ASK FOR DATE (REAL CALENDAR) ================= -->
+    <div class="page" id="page5">
+        <div class="rose-garden">💐🥰💐</div>
+        <h1>Humari Pehli Date!</h1>
+        <div class="shayari">
+            "Tum milo toh sahi ek haseen shaam lekar,
+            Main khada hoon raah mein gulaabon ka baag lekar."
+        </div>
+        <p>Since you made me the luckiest guy alive by saying YES, Prince wants to celebrate. Choose a beautiful day for our first dream date, Kamini:</p>
+        
+        <div class="picker-container">
+            <input type="date" id="date-picker">
+        </div>
+        <button class="btn" onclick="saveDateAndNext()">Lock This Beautiful Date</button>
+    </div>
+
+    <!-- ================= PAGE 6: ASK FOR TIME ================= -->
+    <div class="page" id="page6">
+        <div class="rose-garden">⏰🌹⏰</div>
+        <h1>Waqt Humara Hoga...</h1>
+        <div class="shayari">
+            "Har ghadi khubsoorat lagne lagti hai,
+            Jab tumse milne ki umeed jagne lagti hai."
+        </div>
+        <p>What exact time should Prince arrive to sweep you off your feet? Pick the perfect moment:</p>
+        
+        <div class="picker-container">
+            <input type="time" id="time-picker">
+        </div>
+        <button class="btn" onclick="saveTimeAndNext()">Lock This Perfect Time</button>
+    </div>
+
+    <!-- ================= PAGE 7: THE FINAL FOREVER PROMISE ================= -->
+    <div class="page" id="page7">
+        <div class="rose-garden">🌹👑💍👑🌹</div>
+        <h1>It is a Promise!</h1>
+        <div class="shayari">
+            "Ab har din khubsoorat gulaab jaisa khilega,
+            Kyunki is Prince ko uska jahaan milega."
+        </div>
+        <p>Our magical date is officially set for <strong id="final-date" style="color:#ffd700; font-size:1.3rem;"></strong> at <strong id="final-time" style="color:#ffd700; font-size:1.3rem;"></strong>.</p>
+        <p>Thank you for choosing me, Kamini. I promise to fill your life with real roses, immense respect, pure laughter, and absolute love every single moment.</p>
+        <p style="font-weight: 600; color: #ff2a4b; font-size: 1.8rem; font-family: 'Dancing Script', cursive;">Hamesha Tumhara,<br>Prince</p>
+    </div>
+
+    <script>
+        // Set real-time dynamic baseline for the calendar (disallow past dates)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date-picker').setAttribute('min', today);
+        document.getElementById('date-picker').value = today;
+
+        // Set default time to current moment
+        const now = new Date();
+        const currentTime = now.toTimeString().substring(0,5);
+        document.getElementById('time-picker').value = currentTime;
+
+        let selectedDate = "";
+        let selectedTime = "";
+
+        // Navigation Controller
+        function nextPage(pageNumber) {
+            const music = document.getElementById('bg-music');
+            if (pageNumber >= 2) {
+                music.play().catch(() => console.log("Audio playing..."));
+            }
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+
+            // Burst extra petals on highly emotional frames
+            if (pageNumber === 3 || pageNumber === 5 || pageNumber === 7) {
+                burstPetals(40);
+            }
+        }
+
+        // Processing date inputs
+        function saveDateAndNext() {
+            const dateVal = document.getElementById('date-picker').value;
+            if(!dateVal) {
+                alert("Kamini, please select a lovely date!");
+                return;
+            }
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            selectedDate = new Date(dateVal).toLocaleDateString('en-US', options);
+            nextPage(6);
+        }
+
+        // Processing time inputs
+        function saveTimeAndNext() {
+            const timeVal = document.getElementById('time-picker').value;
+            if(!timeVal) {
+                alert("Kamini, please select the time!");
+                return;
+            }
+            let [hours, minutes] = timeVal.split(':');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            selectedTime = `${hours}:${minutes} ${ampm}`;
+
+            document.getElementById('final-date').innerText = selectedDate;
+            document.getElementById('final-time').innerText = selectedTime;
+            nextPage(7);
+        }
+
+        // Audio controller toggler button
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        // Runaway "No" Button mechanics
+        function moveNoButton() {
+            const noBtn = document.getElementById('btn-no');
+            const x = Math.random() * 260 - 130;
+            const y = Math.random() * 260 - 130;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Falling Rose Petal Engine
+        const container = document.getElementById('petals-container');
+        const roseSymbols = ['🌹', '🌸', '🍁']; 
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerText = roseSymbols[Math.floor(Math.random() * roseSymbols.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            petal.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 8000);
+        }
+
+        // Constant trickle of falling petals
+        setInterval(createPetal, 200);
+
+        // Burst petals for special moments
+        function burstPetals(count) {
+            for(let i = 0; i < count; i++) {
+                setTimeout(createPetal, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
